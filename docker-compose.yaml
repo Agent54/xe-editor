@@ -1,0 +1,72 @@
+# FIXME split docker profiles 
+# editor-system profile: full Docker socket, high trust.
+# editor-app profile: no host socket. 
+
+name: darc
+services:
+  vscode:
+    restart: always
+    hostname: vscode
+    build:
+      dockerfile: ./Dockerfile
+      context: .
+    ports:
+      # - "127.0.0.1:9229:9229"
+      - "127.0.0.1:8086:8086" # vscode server
+      # - name: main
+      #   target: 8086
+      #   app_protocol: http
+      #   host_ip: 127.0.0.1
+      #   published: "80"
+      #   mode: host # or ingress for load balanced
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./start.sh
+          target: /workspace/start.sh
+        - action: sync
+          path: ./bashrc
+          target: /workspace/bashrc
+        - action: sync
+          path: ./jujutsu.toml
+          target: /workspace/jujutsu.toml
+        - action: sync
+          path: ./vscode-config
+          target: /workspace/vscode-config
+        # - action: restart
+        #   path: ./stacks.*
+        - action: rebuild
+          path: ./Dockerfile
+        # - action: sync
+        #   path: ./
+        #   target: /workspace/
+        #   ignore:
+        #     - "**/.git/**"
+        #     - "**/.jj/**"
+        #     - "**/node_modules/**"
+    env_file:
+      - .env
+    volumes:
+      # - /var/run/docker.sock:/var/run/docker.sock # DEPRECATED
+      # - ./.git-local:/git-sync/orchestrator
+      - $STACKS_PATH:/stacks/
+      - ./vscode-config:/workspace/vscode-config
+      # - git-sync:/git-sync
+      - code-server-data:/root/.local/share/code-server/User
+      - cache:/root/.cache
+      - secrets:/root/.local/share/keyrings
+      - dbus:/var/lib/dbus
+volumes:
+  # git-sync: {}
+  code-server-data: {}
+  secrets: {}
+  dbus: {}
+  cache: {}
+  
+# TODO:--security-opt apparmor=docker-default docker/compose
+# rootless docker
+# gvisor
+# Open Policy Agent (OPA) for Docker
+# Falco for runtime security monitoring
+# Docker Bench Security for auditing
+# use docker secret mounts

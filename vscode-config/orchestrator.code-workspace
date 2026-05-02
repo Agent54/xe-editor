@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"path": "/stacks/darc",
+			"name": "Darc"
+		},
+		{
+			"path": "/stacks/darc-code"
+		},
+		// {
+		// 	"path": "/stacks",
+		// 	"name": "Stacks"
+		// },
+	],
+	"settings": {
+    "github-actions.workflows.pinned.workflows": []
+	}
+}

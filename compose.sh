@@ -1,0 +1,1 @@
+ make && '/Users/jan/Dev/xe/stacks/compose/bin/build/docker-compose'  serve --allowed-origins=http://127.0.0.1:5173 --port=8094
