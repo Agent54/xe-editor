@@ -2,9 +2,10 @@ FROM ubuntu
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
+ENV NVM_DIR="/root/.nvm"
 ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-ENV PATH=$PATH:/root/.cargo/bin
+ENV NODE_HOME="$NVM_DIR/versions/node/current"
+ENV PATH="$NODE_HOME/bin:$PNPM_HOME:/root/.cargo/bin:$PATH"
 ENV DOCKER_CONTAINER=true
 ENV DISPLAY=:99
 ENV EDITOR=code
@@ -24,7 +25,14 @@ RUN mkdir -p -m 755 /etc/apt/keyrings \
 	&& apt install gh -y
 
 RUN curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
-RUN source "$HOME/.nvm/nvm.sh" && nvm install 25 && node -v && npm install -g corepack && corepack enable pnpm
+RUN source "$NVM_DIR/nvm.sh" \
+	&& nvm install 25 \
+	&& node_dir="$NVM_DIR/versions/node/$(node -v)" \
+	&& ln -sfn "$node_dir" "$NODE_HOME" \
+	&& npm install -g corepack \
+	&& corepack enable \
+	&& corepack prepare pnpm@latest --activate \
+	&& pnpm --version
 
 RUN echo 'ignore-scripts=true' >> /root/.npmrc
 
@@ -33,8 +41,6 @@ RUN curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/ca
 
 RUN cargo binstall --strategies crate-meta-data jj-cli
 # RUN curl -fsSL https://get.docker.com | sh
-
-RUN wget -qO- https://get.pnpm.io/install.sh | ENV="$HOME/.bashrc" SHELL="$(which bash)" bash -
 
 RUN mkdir -p /pnpm
 RUN pnpm config set global-bin-dir /pnpm
@@ -128,8 +134,9 @@ body {
     display: none !important;
 }
 
-.tab {
+.tabs-container > .tab, .tabs-container  > .tab.active {
     margin-left: 7px !important;
+    border-right: transparent !important;
 }
 
 .monaco-workbench .part.editor > .content .editor-group-container.active > .title .tabs-container > div.tab:not(.selected):hover {
@@ -179,7 +186,9 @@ body { background-color: #000 !important; }
 }
 EOF
 
-RUN git config --global init.defaultBranch main
+# RUN git config --global init.defaultBranch main
+# RUN git config --global safe.directory "*"
+# FIXME move to unified host/ vsccode/ agent uids  and remove init container  for better permissions!
 
 # ?
 # RUN gh auth setup-git 

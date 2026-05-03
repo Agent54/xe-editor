@@ -58,3 +58,33 @@ docker:
         - reservedSpace: "30GB"
         - reservedSpace: "30GB"
           all: true
+
+ad hoc component generation with introspection of props and schema
+
+todo: further hardeneing especially against recent attacks eg. via AF_ALG crypto socket
+
+docker volume ls --filter dangling=true
+docker image prune -a --filter "until=168h" -f   # delete unused images older than 7 days
+docker container prune -f                         # remove stopped containers
+docker builder prune -f                           # drop the BuildKit cache
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3"
+  }
+}
+"userland-proxy": false
+
+
+commit and ignore check for write permissions
+
+
+https://github.com/ItzCrazyKns/Vane
+
+
+double sidepins share error page state etc bug!
+
+url preview in sidepins is cut inside page frame broder bug!!!
+
+"userland-proxy": false

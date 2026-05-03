@@ -5,12 +5,28 @@
 			"name": "Darc"
 		},
 		{
-			"path": "/stacks/darc-code"
+			"path": "/stacks/darc-code",
+			"name": "Vscode"
 		},
-		// {
-		// 	"path": "/stacks",
-		// 	"name": "Stacks"
-		// },
+		{
+			"path": "/stacks/compose",
+			"name": "Compose Server"
+		},
+		{
+			"path": "/stacks/agents/opencode",
+			"name": "Monkeypaw"
+		},
+		{
+			"path": "/stacks/darc-worker/svelte",
+			"name": "compose-ui"
+		},
+		{
+			"path": "/stacks/darc-worker/workerd",
+			"name": "worker"
+		},
+		{
+			"path": "../../stacks/agents"
+		}
 	],
 	"settings": {
     "github-actions.workflows.pinned.workflows": []
