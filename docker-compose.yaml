@@ -30,9 +30,9 @@ services:
         - action: sync
           path: ./jujutsu.toml
           target: /workspace/jujutsu.toml
-        - action: sync
-          path: ./vscode-config
-          target: /workspace/vscode-config
+        # - action: sync
+        #   path: ./vscode-config
+        #   target: /workspace/vscode-config
         # - action: restart
         #   path: ./stacks.*
         - action: rebuild
