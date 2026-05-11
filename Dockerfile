@@ -62,6 +62,11 @@ RUN ln -sfn /workspace/start.sh /root/start.sh && chmod +x /workspace/start.sh
 
 WORKDIR /workspace
 
+RUN mkdir -p /root/.ssh
+RUN ssh-keygen -t ed25519 -f /root/.ssh/builder -C "vscode-docker-builder"
+RUN chmod 700 /root/.ssh
+RUN chmod 600 /root/.ssh/builder
+
 # RUN docker context create workerd --docker "host=unix:///var/run/workerd.sock"
 
 RUN ln -s /workspace/vscode-config/settings.json /root/.local/share/code-server/User/settings.json

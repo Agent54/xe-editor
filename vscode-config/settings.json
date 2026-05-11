@@ -10,6 +10,20 @@
     "[typescript]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
+    "terminal.integrated.profiles.linux": {
+      "Host macOS build": {
+        "path": "ssh",
+        "args": [
+          "-t",
+          "-i",
+          "/home/vscode/.ssh/xcode-build",
+          "-o",
+          "IdentitiesOnly=yes",
+          "xcode-build@host.docker.internal",
+          "cd /Users/jan/path/to/project && exec zsh -l"
+        ]
+      }
+    },
     "amp.tab.enabled": false,
     "amp.tab.experimental.unobtrusiveDiffs": true,
     "amp.tab.experimental.improvedDiffChunking": true,

@@ -28,6 +28,15 @@
 			"path": "../../stacks/agents"
 		},
 		{
+			"path": "../../stacks/uBlock0.chromium"
+		},
+		{
+			"path": "../../stacks/flux"
+		},
+		{
+			"path": "../../stacks/darc-launcher"
+		},
+		{
 			"path": "../../stacks/elk"
 		}
 	],

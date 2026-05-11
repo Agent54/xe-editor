@@ -88,3 +88,24 @@ double sidepins share error page state etc bug!
 url preview in sidepins is cut inside page frame broder bug!!!
 
 "userland-proxy": false
+
+darc sidebar double width toggle
+
+repost from twitter to fediverse etc button
+
+egress filter based on per service
+cap and including header etc. handling
+
+harden ALG primitives in seccomb and other recent attack surfaces
+
+webview recycling and app context unification
+
+skills:
+  svelte
+  compose setup / project create
+  workerd
+
+3 state sidebar toggles close small large
+
+darc: how to quick switch between spaces that each have many tabs?
+
